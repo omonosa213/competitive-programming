@@ -2,6 +2,48 @@
 
 [Overview](README.md) · [Full index](INDEX.md)
 
+## Divisor inversion
+
+[ABC474 F · Increment All Divisors](solutions/AtCoder/abc474/abc474_f-increment-all-divisors.cpp)
+
+Let **t** be the final common value. Choosing k adds one to every position whose index divides k. At position i, the total increase must equal `t − A[i]`. Some of that increase comes from operations on larger multiples of i.
+
+Work downwards. Once every larger multiple has been processed, subtract its contribution. The remaining amount is exactly the number of times i must be chosen. Each count is linear in t, so requiring every count to be nonnegative gives lower bounds, upper bounds or a feasibility check independent of t.
+
+For the array **[2, 3, 6]**, the three counts are:
+
+| Position | Required operations | Constraint |
+|---|---|---|
+| 3 | t − 6 | t ≥ 6 |
+| 2 | t − 3 | t ≥ 3 |
+| 1 | (t − 2) − (t − 3) − (t − 6) = 7 − t | t ≤ 7 |
+
+The smallest feasible target is 6. Choose index 2 three times and index 1 once. Every operation increments the first position, so the minimum number of operations is **6 − 2 = 4**. The loop visits each index’s multiples, giving O(n log n) time and O(n) space.
+
+## Weighted tree diameter
+
+[ABC222 F · Expensive Expense](solutions/AtCoder/abc222/abc222_f-expensive-expense.cpp)
+
+Attach an extra leaf to each city with edge weight equal to its destination fee. The distance to a leaf now includes both travel and the fee. Find one diameter endpoint, traverse from it to locate the other, then traverse from the second endpoint. The last two traversals give both distance arrays.
+
+A farthest vertex in a tree can always be found at one of the diameter endpoints. If an endpoint represents the starting city’s own fee, use the opposite endpoint to exclude that destination. Each edge is visited a constant number of times. A queue works with weighted edges here because each pair of vertices has just one simple path.
+
+## Prefix contributions
+
+[ABC353 E · Yet Another Sigma Problem](solutions/AtCoder/abc353/abc353_e-yet-another-sigma-problem.cpp)
+
+Two strings sharing a prefix of length k contribute one match at each of the first k lengths. For example, `cat`, `car` and `cap` share three pairs at `c` and three more at `ca`, giving six in total. Look up each prefix’s previous frequency before incrementing it, so no string pairs with itself.
+
+The ordered map stores pairs of rolling hashes. This takes O(L log(L + 1)) time for L characters. A hash collision can overcount matches. A trie is an exact alternative.
+
+## Digit DP
+
+[DP S · Digit Sum](solutions/AtCoder/dp/dp_s-digit-sum.cpp)
+
+Two prefixes at the same position have identical valid suffixes if their digit sums have the same remainder and they have the same upper-bound restriction. The memo table therefore only needs position, remainder and a flag for whether the prefix is still equal to the bound.
+
+Leading zeros let shorter numbers share the same state space. Subtract one at the end to exclude zero itself. For m digits and divisor d there are O(m · d) states with at most ten transitions per state.
+
 ## 1. Meet in the middle
 
 [Programming Contest](solutions/AtCoder/abc184/abc184_f-programming-contest.cpp)

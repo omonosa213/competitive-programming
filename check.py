@@ -1,4 +1,4 @@
-"""Compare five C++ programs with small brute-force oracles. Run from the repo root."""
+"""Compare nine C++ programs with small brute-force oracles. Run from the repo root."""
 from itertools import combinations
 from pathlib import Path
 from random import Random
@@ -43,13 +43,66 @@ def intervals(a):
     return (a[i:j] for i in range(len(a)) for j in range(i + 1, len(a) + 1))
 
 
+def featured_cases(task):
+    """Use small inputs where a direct simulation is affordable."""
+    for _ in range(40):
+        if task == "abc474_f":
+            # For 3 <= n <= 5, indices n-1 and n have no larger multiples.
+            # Raising both to t forces a[0] + 2*t - a[-2] - a[-1] <= t.
+            n = rng.randint(3, 5)
+            a = tuple(rng.randint(1, 8) for _ in range(n))
+            upper = a[-2] + a[-1] - a[0]
+            frontier = {a}
+            answer = -1
+            for steps in range(upper - a[0] + 1):
+                if any(len(set(state)) == 1 for state in frontier):
+                    answer = steps
+                    break
+                frontier = {tuple(x + (k % i == 0) for i, x in enumerate(state, 1))
+                            for state in frontier for k in range(1, n + 1)}
+            yield f"{n}\n" + " ".join(map(str, a)) + "\n", str(answer)
+        elif task == "abc353_e":
+            words = ["".join(rng.choices("abc", k=rng.randint(1, 8)))
+                     for _ in range(rng.randint(2, 12))]
+            total = 0
+            for a, b in combinations(words, 2):
+                for x, y in zip(a, b):
+                    if x != y:
+                        break
+                    total += 1
+            yield str(len(words)) + "\n" + "\n".join(words) + "\n", str(total)
+        elif task == "dp_s":
+            limit, d = rng.randint(1, 5000), rng.randint(1, 20)
+            count = sum(sum(map(int, str(x))) % d == 0 for x in range(1, limit + 1))
+            yield f"{limit}\n{d}\n", str(count)
+        elif task == "abc222_f":
+            n = rng.randint(2, 10)
+            edges = [(rng.randrange(i), i, rng.randint(1, 12)) for i in range(1, n)]
+            costs = [rng.randint(1, 30) for _ in range(n)]
+            dist = [[0 if i == j else 10**6 for j in range(n)] for i in range(n)]
+            lines = [str(n)]
+            for a, b, w in edges:
+                dist[a][b] = dist[b][a] = w
+                lines.append(f"{a+1} {b+1} {w}")
+            lines.append(" ".join(map(str, costs)))
+            for k in range(n):
+                for i in range(n):
+                    for j in range(n):
+                        dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+            best = [max(dist[i][j] + costs[j] for j in range(n) if i != j)
+                    for i in range(n)]
+            yield "\n".join(lines) + "\n", "\n".join(map(str, best))
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
-        for task in ("abc184_f", "abc247_e", "abc233_d", "1644", "1145"):
+        basic = ("abc184_f", "abc247_e", "abc233_d", "1644", "1145")
+        for task in basic + ("abc474_f", "abc353_e", "dp_s", "abc222_f"):
             src, = Path("solutions").rglob(task + "-*.cpp")
             exe = Path(tmp) / task
             run(["g++", "-std=gnu++17", "-O2", src, "-o", exe], check=True)
-            for data, expected in cases(task):
+            generate = cases if task in basic else featured_cases
+            for data, expected in generate(task):
                 actual = run([exe], input=data, text=True, capture_output=True,
                              check=True, timeout=3).stdout.strip()
                 if actual != expected:

@@ -1,22 +1,38 @@
-# Competitive programming in C++
+# Competitive programming · C++17
 
-**101 standalone programs** · 78 AtCoder · 22 CSES · 1 Kattis
+My collection of **101 C++ contest programs** from AtCoder, CSES and Kattis, with algorithm walkthroughs and reproducible tests against brute-force solutions.
 
-[Browse by topic](INDEX.md) · [Read the algorithm notes](NOTES.md) · [Run the checks](check.py)
+[**Problem index**](INDEX.md) &nbsp; / &nbsp; [**Algorithm notes**](NOTES.md) &nbsp; / &nbsp; [**Contest template**](template/contest.cpp) &nbsp; / &nbsp; [**Test suite**](check.py)
 
-This is my collection of contest practice code. Each program reads from standard input and links to its original problem. The notes focus on the decision that makes each approach work, from choosing a DP state to deciding which candidates a search can safely discard.
+| [AtCoder](solutions/AtCoder) | [CSES](solutions/CSES) | [Kattis](solutions/Kattis) | Saved cases | Generated checks |
+|:---:|:---:|:---:|:---:|:---:|
+| **78** | **22** | **1** | **261** | **360** |
 
-## Five places to start
+## Featured solutions
 
-Problem | Key idea | Time
----|---|---
-[Programming Contest](solutions/AtCoder/abc184/abc184_f-programming-contest.cpp) | Split a subset search into two sorted lists of sums | O(n · 2ⁿᐟ²)
-[Max Min](solutions/AtCoder/abc247/abc247_e-max-min.cpp) | Count valid starts using the last positions of three events | O(n)
-[Maximum Subarray Sum II](solutions/CSES/1644-maximum-subarray-sum-ii.cpp) | Maintain eligible prefix sums in a sliding multiset | O(n log n)
-[Count Interval](solutions/AtCoder/abc233/abc233_d-count-interval.cpp) | Count earlier prefixes before inserting the current one | O(n log n)
-[Increasing Subsequence](solutions/CSES/1145-increasing-subsequence.cpp) | Keep the smallest possible tail for each subsequence length | O(n log n)
+### [ABC474 F · Increment All Divisors](solutions/AtCoder/abc474/abc474_f-increment-all-divisors.cpp)
 
-For a different perspective on dynamic programming, compare [Knapsack 1](solutions/AtCoder/dp/dp_d-knapsack-1.cpp) and [Knapsack 2](solutions/AtCoder/dp/dp_e-knapsack-2.cpp). The first tracks the best value at each weight limit. The second tracks the lightest way to reach each value.
+**Number theory · O(n log n)**
+
+How do you minimise the number of operations when changing one position also changes all its divisors? I work backwards from the largest index, express each operation count in terms of a single unknown target, then intersect the bounds that keep every count nonnegative.
+
+[Worked example](NOTES.md#divisor-inversion) · [Problem](https://atcoder.jp/contests/abc474/tasks/abc474_f) · [C++ source](solutions/AtCoder/abc474/abc474_f-increment-all-divisors.cpp)
+
+| Solution | Key insight | Time |
+|---|---|---|
+| [ABC222 F · Expensive Expense](solutions/AtCoder/abc222/abc222_f-expensive-expense.cpp) | Turn each destination cost into a leaf edge. Two diameter endpoints answer all starting cities. | O(n) |
+| [ABC353 E · Yet Another Sigma Problem](solutions/AtCoder/abc353/abc353_e-yet-another-sigma-problem.cpp) | Count matching prefixes with double rolling hashes instead of comparing every pair of strings. | O(L log(L + 1)) |
+| [ABC184 F · Programming Contest](solutions/AtCoder/abc184/abc184_f-programming-contest.cpp) | Split the items in half and binary search the second list of subset sums. | O(n · 2<sup>n/2</sup>) |
+| [DP S · Digit Sum](solutions/AtCoder/dp/dp_s-digit-sum.cpp) | Count valid integers one digit at a time, keeping only the remainder and whether the prefix still matches the upper bound. | O(m · d) |
+
+Here L is the total number of characters, m is the number of digits and d is the divisor. [Read the reasoning and edge cases →](NOTES.md)
+
+## Explore by technique
+
+[Tree algorithms](INDEX.md#trees-and-graphs) · [Dynamic programming](INDEX.md#dynamic-programming) · [Data structures](INDEX.md#data-structures) · [Number theory](INDEX.md#number-theory-and-counting) · [Strings](INDEX.md#strings-and-hashing)
+
+- **Two ways to model knapsack.** Compare [weight as the state](solutions/AtCoder/dp/dp_d-knapsack-1.cpp) with [value as the state](solutions/AtCoder/dp/dp_e-knapsack-2.cpp).
+- **Two ways to use prefix sums.** Compare [counting exact matches](solutions/AtCoder/abc233/abc233_d-count-interval.cpp) with [optimising inside a moving window](solutions/CSES/1644-maximum-subarray-sum-ii.cpp).
 
 ## Contest template
 
@@ -45,7 +61,9 @@ Expected output is `4`. Using one-based inclusive indices, the valid intervals a
 
 All 101 programs compiled with GCC 14.2 and matched 261 saved test cases in total. The local checks compare whitespace-separated tokens, with a tolerance of 1e-9 for floating-point answers in Coins and Figure Skating Judging. These results cover the available fixtures only. Online judge verdicts and performance on hidden cases are unverified.
 
-Run `python3 check.py` from the repository root to reproduce 200 additional checks across the five featured programs. The script generates small inputs with a fixed seed and compares each program against exhaustive enumeration. It requires Python 3.9+ and g++.
+Run `python3 check.py` from the repository root to reproduce 360 additional checks across nine programs, including all five featured solutions. The script generates small inputs with a fixed seed and compares each program against a direct reference calculation. It requires Python 3.9+ and g++.
+
+See the [review note](INDEX.md#review-note) for a counterexample found after the saved cases passed.
 
 ## Source notes
 

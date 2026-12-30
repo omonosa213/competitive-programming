@@ -22,7 +22,7 @@ Problem | Platform | Source | Checks
 [Almost Everywhere Zero](https://atcoder.jp/contests/abc154/tasks/abc154_e) | AtCoder | [abc154_e](solutions/AtCoder/abc154/abc154_e-almost-everywhere-zero.cpp) | 4
 [Get Everything](https://atcoder.jp/contests/abc142/tasks/abc142_e) | AtCoder | [abc142_e](solutions/AtCoder/abc142/abc142_e-get-everything.cpp) | 3
 [Changing Jewels](https://atcoder.jp/contests/abc260/tasks/abc260_c) | AtCoder | [abc260_c](solutions/AtCoder/abc260/abc260_c-changing-jewels.cpp) | 3
-[I Hate Non-integer Number](https://atcoder.jp/contests/abc262/tasks/abc262_d) | AtCoder | [abc262_d](solutions/AtCoder/abc262/abc262_d-i-hate-non-integer-number.cpp) | 2
+[I Hate Non-integer Number](https://atcoder.jp/contests/abc262/tasks/abc262_d) | AtCoder | [abc262_d](solutions/AtCoder/abc262/abc262_d-i-hate-non-integer-number.cpp) | 2 · [Review](#review-note)
 [Bonus EXP](https://atcoder.jp/contests/abc369/tasks/abc369_d) | AtCoder | [abc369_d](solutions/AtCoder/abc369/abc369_d-bonus-exp.cpp) | 2
 [Two Sets II](https://cses.fi/problemset/task/1093) | CSES | [1093](solutions/CSES/1093-two-sets-ii.cpp) | 1
 [Removal Game](https://cses.fi/problemset/task/1097) | CSES | [1097](solutions/CSES/1097-removal-game.cpp) | 1
@@ -149,3 +149,7 @@ Problem | Platform | Source | Checks
 [Alternating Costs](https://atcoder.jp/contests/abc462/tasks/abc462_e) | AtCoder | [abc462_e](solutions/AtCoder/abc462/abc462_e-alternating-costs.cpp) | 1
 [Fizz](https://atcoder.jp/contests/abc470/tasks/abc470_a) | AtCoder | [abc470_a](solutions/AtCoder/abc470/abc470_a-fizz.cpp) | 2
 [Attach 00](https://atcoder.jp/contests/arc224/tasks/arc224_a) | AtCoder | [arc224_a](solutions/AtCoder/arc224/arc224_a-attach-00.cpp) | 1
+
+## Review note
+
+**ABC262 D** passes the two saved examples but misses mixed remainders. With input `3` followed by `1 2 3`, the program returns 4. The three singletons, the pair [1, 3] and the triple [1, 2, 3] give 5 valid subsequences. The original attempt is preserved for review.
