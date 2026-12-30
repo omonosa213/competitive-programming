@@ -1,4 +1,4 @@
-# Competitive programming · C++17
+# Competitive Programming & Algorithm Design
 
 My collection of **101 C++ contest programs** from AtCoder, CSES and Kattis, with algorithm walkthroughs and reproducible tests against brute-force solutions.
 
