@@ -1,0 +1,9 @@
+.cph/
+*.prob
+*.exe
+*.o
+a.out
+/solution
+.vscode/
+__pycache__/
+.DS_Store
