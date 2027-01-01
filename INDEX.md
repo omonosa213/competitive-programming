@@ -58,6 +58,7 @@ Problem | Platform | Source | Checks
 ---|---|---|---:
 [Max,Min Query](https://atcoder.jp/contests/abc253/tasks/abc253_c) | AtCoder | [abc253_c](solutions/AtCoder/abc253/abc253_c-max-min-query.cpp) | 1
 [Colored Ball](https://atcoder.jp/contests/abc329/tasks/abc329_f) | AtCoder | [abc329_f](solutions/AtCoder/abc329/abc329_f-colored-ball.cpp) | 2
+[Alternating String](https://atcoder.jp/contests/abc341/tasks/abc341_e) | AtCoder | [abc341_e](solutions/AtCoder/abc341/abc341_e-alternating-string.cpp) | 0 · [300 generated](check_abc341_e.py)
 [Colorful Bracket Sequence](https://atcoder.jp/contests/abc394/tasks/abc394_d) | AtCoder | [abc394_d](solutions/AtCoder/abc394/abc394_d-colorful-bracket-sequence.cpp) | 4
 [1D puyopuyo](https://atcoder.jp/contests/abc438/tasks/abc438_c) | AtCoder | [abc438_c](solutions/AtCoder/abc438/abc438_c-1-d-puyopuyo.cpp) | 3
 [Nearest Smaller Values](https://cses.fi/problemset/task/1645) | CSES | [1645](solutions/CSES/1645-nearest-smaller-values.cpp) | 1
