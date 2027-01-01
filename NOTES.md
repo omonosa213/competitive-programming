@@ -28,6 +28,13 @@ Attach an extra leaf to each city with edge weight equal to its destination fee.
 
 A farthest vertex in a tree can always be found at one of the diameter endpoints. If an endpoint represents the starting city’s own fee, use the opposite endpoint to exclude that destination. Each edge is visited a constant number of times. A queue works with weighted edges here because each pair of vertices has just one simple path.
 
+
+## Boundary invariant and ordered set
+
+[ABC341 E · Alternating String](solutions/AtCoder/abc341/abc341_e-alternating-string.cpp)
+
+Store the right endpoint of every equal adjacent pair in an ordered set. Flipping all characters in an interval preserves equality or inequality for pairs wholly inside that interval; only comparisons at L and R+1 may change. A substring is alternating exactly when the set has no element in (L, R]. Binary search in the ordered set answers this without touching the entire string. Each operation takes O(log n) time, with O(n) memory. The invariant and ordered-set algorithm were independently derived; AI helped debug the boundary indexing. The published source is reconstructed from the original practice code and the confirmed corrections. The separate [differential test](check_abc341_e.py) compares the solution against a direct simulation on 300 generated cases.
+
 ## Prefix contributions
 
 [ABC353 E · Yet Another Sigma Problem](solutions/AtCoder/abc353/abc353_e-yet-another-sigma-problem.cpp)
