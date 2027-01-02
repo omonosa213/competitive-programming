@@ -29,6 +29,7 @@ Problem | Platform | Source | Checks
 [Rectangle Cutting](https://cses.fi/problemset/task/1744) | CSES | [1744](solutions/CSES/1744-rectangle-cutting.cpp) | 1
 [Money Sums](https://cses.fi/problemset/task/1745) | CSES | [1745](solutions/CSES/1745-money-sums.cpp) | 1
 [Counting Numbers](https://cses.fi/problemset/task/2220) | CSES | [2220](solutions/CSES/2220-counting-numbers.cpp) | 1
+[Throwing the Die](https://atcoder.jp/contests/abc266/tasks/abc266_e) | AtCoder | [abc266_e](solutions/AtCoder/abc266/abc266_e-throwing-the-die.cpp) | 0
 
 ## Search and enumeration
 
@@ -42,6 +43,7 @@ Problem | Platform | Source | Checks
 [Popcorn](https://atcoder.jp/contests/abc358/tasks/abc358_c) | AtCoder | [abc358_c](solutions/AtCoder/abc358/abc358_c-popcorn.cpp) | 3
 [Cantrip](https://atcoder.jp/contests/abc469/tasks/abc469_c) | AtCoder | [abc469_c](solutions/AtCoder/abc469/abc469_c-cantrip.cpp) | 3
 [Digit Queries](https://cses.fi/problemset/task/2431) | CSES | [2431](solutions/CSES/2431-digit-queries.cpp) | 2
+[Project Planning](https://atcoder.jp/contests/abc227/tasks/abc227_d) | AtCoder | [abc227_d](solutions/AtCoder/abc227/abc227_d-project-planning.cpp) | 0
 
 ## Trees and graphs
 
@@ -51,6 +53,7 @@ Problem | Platform | Source | Checks
 [Expensive Expense](https://atcoder.jp/contests/abc222/tasks/abc222_f) | AtCoder | [abc222_f](solutions/AtCoder/abc222/abc222_f-expensive-expense.cpp) | 3
 [Takahashi's Secret](https://atcoder.jp/contests/abc228/tasks/abc228_b) | AtCoder | [abc228_b](solutions/AtCoder/abc228/abc228_b-takahashi-s-secret.cpp) | 2
 [Passing（★5）](https://atcoder.jp/contests/typical90/tasks/typical90_m) | AtCoder | [typical90_m](solutions/AtCoder/typical90/typical90_m-passing-5.cpp) | 3
+[Range Sums](https://atcoder.jp/contests/abc238/tasks/abc238_e) | AtCoder | [abc238_e](solutions/AtCoder/abc238/abc238_e-range-sums.cpp) | 0
 
 ## Data structures
 

@@ -1,12 +1,12 @@
 # Competitive Programming & Algorithm Design
 
-My collection of **102 C++ contest programs** from AtCoder, CSES and Kattis, with algorithm walkthroughs and reproducible tests against brute-force solutions.
+My collection of **105 C++ contest programs** from AtCoder, CSES and Kattis, with algorithm walkthroughs and reproducible tests against brute-force solutions.
 
 [**Problem index**](INDEX.md) &nbsp; / &nbsp; [**Algorithm notes**](NOTES.md) &nbsp; / &nbsp; [**Contest template**](template/contest.cpp) &nbsp; / &nbsp; [**Test suite**](check.py)
 
 | [AtCoder](solutions/AtCoder) | [CSES](solutions/CSES) | [Kattis](solutions/Kattis) | Saved cases | Generated checks |
 |:---:|:---:|:---:|:---:|:---:|
-| **79** | **22** | **1** | **261** | **660** |
+| **82** | **22** | **1** | **261** | **660** |
 
 ## Featured solutions
 
@@ -45,7 +45,7 @@ Fenwick tree and coordinate compression | [Increasing Subsequence II](solutions/
 Rooted tree utilities | [Through Path](solutions/AtCoder/abc187/abc187_e-through-path.cpp) | The tree uses one-based vertices and defaults to root 1.
 Double rolling hash | [Yet Another Sigma Problem](solutions/AtCoder/abc353/abc353_e-yet-another-sigma-problem.cpp) | Hash matches can collide. Verify exact matches when required.
 
-The template also includes Dijkstra’s algorithm, sieves and modular arithmetic. Check the fixed array limits and modulus before using them in a new contest. The template is compiled separately and excluded from the 102 problem count.
+The template also includes Dijkstra’s algorithm, sieves and modular arithmetic. Check the fixed array limits and modulus before using them in a new contest. The template is compiled separately and excluded from the 105 problem count.
 
 ## Run one program
 
